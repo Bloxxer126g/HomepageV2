@@ -13,10 +13,10 @@ body {
 
 @keyframes down2earth {
     from{
-        background-color: hsl(220, 68%, 94%);
+        background-color: hsl(220, 100%, 82%);
     }
     to{
-        background-color: hsl(219, 53%, 49%);
+        background-color: hsl(219, 52%, 59%);
     }
 }
 
@@ -67,6 +67,43 @@ p, h2, div, button {
     flex-direction: column;
 }
 
+#aboutwrap {
+    width: 100%;
+    height: 400vh;
+    margin-top: 100px;
+    view-timeline-name: --about;
+    view-timeline-axis: block;
+}
+
+#about {
+    position: sticky;
+    top: 50%;
+    height: 40vh;
+    width: 0vw;
+    margin-left: auto;
+    overflow: hidden;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background-color: rgb(213, 220, 255);
+    border-top-left-radius: 2rem;
+    border-bottom-left-radius: 2rem;
+    transform: translateY(-50%);
+
+    animation: screensuck linear both;
+    animation-timeline: --about;
+    animation-range: cover 0% cover 100%;
+}
+
+@keyframes screensuck {
+    0%, 20% { width: 0vw;   height: 40vh;  border-radius: 2rem 0 0 2rem; color: rgba(0, 0, 0, 0); }
+    35%, 65% { width: 100vw; height: 100vh; border-radius: 0; color: rgb(0, 0, 0); }
+    80%, 100% { width: 0vw;  height: 40vh;  border-radius: 2rem 0 0 2rem; color: rgba(0, 0, 0, 0); }
+}
+
 #projectarray {
     margin-top: 40vh;
     display: flex;
@@ -82,6 +119,20 @@ p, h2, div, button {
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    transform: translateX(-80px);
+    transition: 0.2s ease-out;
+    filter: blur(5px);
+}
+
+.visibleproj {
+    margin-top: 50px;
+    width: 90%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transform: none;
+    filter: none;
 }
 
 .PButton {
